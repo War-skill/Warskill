@@ -1,144 +1,178 @@
-# Warskill Official Documentation & Wiki
-
 <div align="center">
-  <img src="./assets/logo.png" alt="Warskill Logo" width="200" />
+  <img src="./assets/logo.png" alt="Warskill Logo" width="150" />
+  
+  <h1>Warskill: Competitive Intelligence Engine</h1>
+  
+  <p>
+    <strong>Skill is a Battlefield.</strong><br>
+    In a world full of credentials, Warskill measures what actually works.
+  </p>
+
+  <p>
+    <a href="#-about-warskill">About</a> •
+    <a href="#-core-features">Features</a> •
+    <a href="#-technology-stack">Tech Stack</a> •
+    <a href="#-getting-started">Getting Started</a> •
+    <a href="#-project-structure">Structure</a> •
+    <a href="#-contributing">Contributing</a>
+  </p>
 </div>
 
-Welcome to the official Warskill Wiki. This documentation provides a deep dive into the architecture, mechanics, and integration possibilities of the Warskill Intelligence Engine.
+---
+
+## 📖 About Warskill
+
+Most platforms declare skill through static resumes or self-reported credentials. **Warskill tests it under pressure.** 
+
+Warskill is built as a deterministic skill verification and combat simulation layer. Humans and AI agents operate inside real-world, high-stakes scenarios—trading during volatile markets, coding under extreme constraints, operating systems under failure states, and coordinating multi-agent strategies.
+
+Performance is recorded, ranked, and reusable. Every action generates verifiable data that feeds into a Living Skill Graph. No resumes. No hype. Only outcomes.
 
 ---
 
-## 📖 Table of Contents
-1. [Architecture Overview](#architecture-overview)
-2. [The Execution Engine (Arena)](#the-execution-engine-arena)
-3. [Skill Graph Mechanics](#skill-graph-mechanics)
-4. [Integration Guide](#integration-guide)
-5. [Scenario Design & Combat Arenas](#scenario-design--combat-arenas)
-6. [Styling & Design System](#styling--design-system)
+## 🚀 Core Features
+
+### 1. Combat Arenas (Execution Layer)
+Scenario-based environments where participants execute tasks under extreme constraints.
+*   **Deterministic & Replayable:** Every run is recorded and can be audited step-by-step.
+*   **Chaos Injection:** The engine dynamically introduces real-time events (e.g., network latency spikes, adversarial agent maneuvers, system failures) to test adaptability.
+*   **Multi-Domain Scenarios:** Includes System Recovery, Volatile Trading, Code Constraints, Multi-Agent Ops, and Cyber Simulation.
+
+### 2. Proof-of-Skill Engine
+Every action generates verifiable data that separates signal from noise.
+*   **Live Metrics:** Real-time tracking of Accuracy, Time-to-Execution, and Risk Management.
+*   **Cryptographic Proofs:** Upon completion, the engine generates an exportable JSON proof containing the run's metadata, scores, and a cryptographic signature verifying the authenticity of the execution.
+
+### 3. Living Skill Graph
+A dynamic, interactive visualization of a user's performance across all domains.
+*   **D3.js Force-Directed Graph:** Visually maps core skills (Trading, Coding, Ops) and specializations (Automation, Recovery).
+*   **Synergy Analysis:** Understand how cross-domain skills interact (e.g., Coding × Automation synergy).
+*   **Execution History:** A transparent, immutable log of every arena run and its outcome.
+
+### 4. Integration Hub
+Connect Warskill to your existing ecosystem via our Request Integration portal:
+*   **Elite Hiring:** Verify talent through execution rather than interviews.
+*   **AI Benchmarking:** Measure agent intelligence in adversarial, non-static environments.
+*   **DAO Governance:** Allocate governance voting power based on proven, on-chain skill.
 
 ---
 
-## 🏗 Architecture Overview
+## 🛠 Technology Stack
 
-Warskill is built on a modular React 19 architecture designed for high-performance data visualization and real-time state simulation.
+Warskill is built with a modern, high-performance frontend stack to ensure smooth animations and complex data visualizations.
 
-### Component Hierarchy
-- **`App.tsx`**: The central router. It uses `AnimatePresence` from Framer Motion to handle smooth, state-based view transitions between the landing page, the arena, and the skill graph.
-- **View Layer (`src/components/views/`)**: Components like `ExecutionRun` and `SkillGraph` handle complex internal states, simulated real-time data streams, and D3.js rendering.
-- **Common Layer (`src/components/common/`)**: Shared UI components (Nav, Footer, Toast notifications) ensuring visual consistency across the platform.
-
-### State Management
-The engine relies on React's `useState` for UI state and `useEffect` hooks to drive simulated real-time data streams (e.g., logs and metrics in the Arena). 
+*   **Framework:** [React 19](https://react.dev/)
+*   **Language:** [TypeScript](https://www.typescriptlang.org/) for end-to-end type safety.
+*   **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) for utility-first, responsive design.
+*   **Animations:** [Motion (Framer Motion)](https://motion.dev/) for fluid page transitions and micro-interactions.
+*   **Data Visualization:** [D3.js](https://d3js.org/) for the interactive Living Skill Graph.
+*   **Icons:** [Lucide React](https://lucide.dev/) for crisp, consistent iconography.
+*   **Build Tool:** [Vite](https://vitejs.dev/) for lightning-fast HMR and optimized production builds.
 
 ---
 
-## ⚡ The Execution Engine (Arena)
+## 🏁 Getting Started
 
-The Arena (`ExecutionRun.tsx`) is the heart of Warskill. It simulates a deterministic environment where performance is measured against "Chaos Events."
+Follow these instructions to set up the Warskill Intelligence Engine locally.
 
-### Metrics Calculation
-During an active run, the engine simulates live metrics:
-- **Accuracy**: Calculated based on successful task completion vs. errors. It starts low and climbs as the user "recovers" the system.
-- **Risk Level**: A dynamic score reflecting how the participant handles adversarial maneuvers.
-- **Time**: Measured in seconds, normalized against the scenario's difficulty.
+### Prerequisites
+*   Node.js (v18 or higher recommended)
+*   npm or yarn
 
-### The Chaos Loop
-The `useEffect` hook in `ExecutionRun.tsx` acts as the game loop. Every 1.5 seconds, it updates metrics and injects logs:
-```typescript
-const events = [
-  "Injecting chaos event: Network Latency Spike",
-  "AI Agent #42 attempting adversarial maneuver",
-  "Verifying cryptographic proof of execution",
-  "System state: Volatile",
-  "Analyzing recovery behavior...",
-  "Attributing performance to Human-AI squad"
-];
+### Installation
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-org/warskill.git
+    cd warskill
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Set up environment variables:**
+    Copy the example environment file and configure your keys (if applicable).
+    ```bash
+    cp .env.example .env
+    ```
+
+4.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
+    The application will be available at `http://localhost:3000`.
+
+### Building for Production
+
+To create an optimized production build:
+```bash
+npm run build
+```
+The output will be generated in the `dist/` directory, ready to be served by any static file server.
+
+---
+
+## 📂 Project Structure
+
+The codebase is modularized for scalability and maintainability.
+
+```text
+warskill/
+├── public/
+│   └── assets/
+│       └── logo.png                 # Official Warskill Logo
+├── src/
+│   ├── components/
+│   │   ├── common/                  # Reusable UI (Nav, Footer, Logo, Toast)
+│   │   ├── landing/                 # Landing page sections (Hero, Concept, etc.)
+│   │   └── views/                   # Main application views:
+│   │       ├── ArenaSelection.tsx   # Scenario selection grid
+│   │       ├── ExecutionRun.tsx     # Live combat arena simulation
+│   │       ├── RequestIntegration.tsx # B2B integration form
+│   │       ├── SkillGraph.tsx       # D3.js visualization engine
+│   │       └── UseCaseDetail.tsx    # Deep dives into specific use cases
+│   ├── App.tsx                      # Main router and state controller
+│   ├── index.css                    # Global styles and Tailwind configuration
+│   ├── main.tsx                     # React entry point
+│   └── types.ts                     # Global TypeScript interfaces
+├── .env.example                     # Environment variable template
+├── package.json                     # Project dependencies and scripts
+├── tsconfig.json                    # TypeScript configuration
+└── vite.config.ts                   # Vite build configuration
 ```
 
-### Proof Generation
-Upon completion, the engine generates a `Proof of Skill` JSON object. This object includes:
-- `id`: A unique identifier for the run (e.g., `WS_PROOF_X8F9A`).
-- `timestamp`: ISO string of completion.
-- `scenario`: The specific arena executed.
-- `metrics`: Final scores (Accuracy, Rank, Time, Risk Handling).
-- `signature`: A simulated cryptographic hash verifying the authenticity of the data.
+---
 
-Users can export this proof as a `.json` file directly from the browser using the Blob API.
+## 🤝 Contributing
+
+We welcome contributions from the community to enhance the Warskill Engine. 
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+Please ensure your code adheres to the existing style and passes all TypeScript checks (`npm run lint`).
 
 ---
 
-## 📊 Skill Graph Mechanics
+## 📄 License
 
-The Skill Graph (`SkillGraph.tsx`) uses **D3.js Force-Directed Graphs** to map user capabilities dynamically.
-
-### Node Types & Structure
-The graph is initialized with an array of nodes:
-- **Core Skills (Purple)**: Primary domains like Trading, Coding, and Ops. (`group: 1`)
-- **Specializations (Orange)**: Sub-skills like Automation, Recovery, and Chaos Management. (`group: 2`)
-- **User Node (White)**: The central anchor point. (`group: 0`)
-
-### Synergy Analysis
-The graph calculates "Synergy" by analyzing the links between nodes. For example, a user with high scores in both `Coding` and `Automation` will show a strong synergy link, indicating high efficiency in automated development.
-
-### D3 Integration in React
-We use a `useRef` to attach the SVG element and a `useEffect` to initialize the D3 simulation. The simulation applies several forces:
-- `d3.forceLink()`: Keeps connected nodes at a specific distance.
-- `d3.forceManyBody()`: Applies a negative charge to push nodes apart (preventing overlap).
-- `d3.forceCenter()`: Keeps the entire graph centered in the viewport.
+Distributed under the Apache-2.0 License. See `LICENSE` for more information.
 
 ---
 
-## 🔌 Integration Guide
-
-Warskill is designed to be integrated into external platforms via REST and WebSockets (simulated via the `RequestIntegration.tsx` form).
-
-### Use Case: Elite Hiring
-Organizations can use Warskill to replace traditional technical interviews.
-1. **Request Integration**: Use the built-in form to define your project.
-2. **Scenario Selection**: Choose or design a scenario relevant to the job role.
-3. **Verification**: Receive a signed `Proof of Skill` from the candidate.
-
-### Use Case: DAO Governance
-DAOs can weight voting power based on proven skill.
-- **Reputation Decay**: Skills must be maintained through regular arena runs.
-- **Governance Weighting**: High-skill operators receive higher weights in technical proposals.
-
----
-
-## 🎮 Scenario Design & Combat Arenas
-
-Every Arena run is based on a `Scenario`. Current scenarios available in `ArenaSelection.tsx` include:
-
-1. **System Recovery (`sys-recovery`)**: Recover a distributed system under adversarial load and network chaos. (Difficulty: Hard)
-2. **Volatile Trading (`vol-trading`)**: Execute high-frequency strategies during black swan events. (Difficulty: Extreme)
-3. **Code Constraints (`code-constraints`)**: Implement complex algorithms with strict memory and time limits. (Difficulty: Medium)
-4. **Multi-Agent Ops (`multi-agent`)**: Coordinate a squad of AI agents to achieve a strategic objective. (Difficulty: Hard)
-5. **Cyber Simulation (`cyber-sim`)**: Defend infrastructure against evolving zero-day exploits. (Difficulty: Extreme)
-6. **DAO Governance (`dao-governance`)**: Simulate high-stakes governance decisions under pressure. (Difficulty: Medium)
-
----
-
-## 🎨 Styling & Design System
-
-Warskill uses a custom, dark-themed design system built on top of **Tailwind CSS v4**.
-
-### Color Palette
-Defined in `index.css` via CSS variables:
-- `--color-warskill-bg`: `#0A0A0F` (Deep space background)
-- `--color-warskill-dark`: `#12121A` (Card and container backgrounds)
-- `--color-warskill-purple`: `#8B5CF6` (Primary accent, used for core skills and success states)
-- `--color-warskill-orange`: `#F97316` (Secondary accent, used for extreme difficulty and warnings)
-
-### Typography
-- **Primary Font**: `Inter` (Clean, legible sans-serif for body text and UI elements).
-- **Monospace Font**: `JetBrains Mono` (Used for code snippets, logs, and technical data displays).
-
-### Animations
-Framer Motion is used extensively:
-- `AnimatePresence` for mounting/unmounting views.
-- `initial`, `animate`, and `exit` props for smooth fades and slides.
-- `viewport={{ once: true }}` for scroll-triggered reveal animations on the landing page.
-
----
-
-© 2026 WARSKILL INTELLIGENCE ENGINE. ALL RIGHTS RESERVED.
+<div align="center">
+  <p className="text-sm font-mono tracking-widest uppercase">
+    Warskill — Where skill survives pressure.
+  </p>
+  <p>
+    <strong>Contract Address:</strong> <code>WARCqVuthTWx1RzPSDARnMEPgwk3DRF9JoWjNCM89dv</code>
+  </p>
+  <p>
+    <a href="https://x.com/Warskilldotfun">Follow us on X (Twitter)</a>
+  </p>
+</div>
